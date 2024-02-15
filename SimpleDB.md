@@ -51,7 +51,13 @@ Same as query, but without getting any result.
 - Returns: Array of string
 
 Gets the columns of a table, and returns their names in array.
-
+## Example usage:
+```php
+$db = new SQLiteDB("INDEX.db"); 
+$db->exec('DELETE FROM packages WHERE name = %param%', ['phpmailer']);
+$db->query('SELECT * FROM packages');
+```
+# SimpleDB instance
 ## Example usage:
 ```php
 $db = new SQLiteDB("INDEX.db"); 
