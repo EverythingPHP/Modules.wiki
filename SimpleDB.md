@@ -58,6 +58,41 @@ $db->exec('DELETE FROM packages WHERE name = %param%', ['phpmailer']);
 $db->query('SELECT * FROM packages');
 ```
 # SimpleDB instance
+# Methods
+### Warning
+This will be a brief explanation, if you want to get a better look - check out the source code.
+
+## Methods
+### Operation
+- Arguments: `$table, $operation = 'SELECT', $field = null, $where = null, $set_fields=null, $order = null, $offset = 0, $limit = 0`
+- Returns: Executes Database::query, check that function to get the better understanding
+
+`$where` has all the queries for forming "where field = value" sequence.
+Examples of "where":
+1) `['key'=> 'value'] // WHERE key = 'value'`
+2) `['key'=> ['value', 'LIKE']] // WHERE key LIKE 'value'`
+
+`$set_values` has all the queries for forming "SET field = value" sequence.
+Examples of "set_values":
+1) `['key'=> 'value'] // SET key = 'value'`
+
+`$order` has all the queries for forming "ORDER BY column DIRECTION" sequence.
+Examples of "order":
+1) `['column', 'DESC'] // ORDER BY column DESC
+
+`$offset` or `$limit` are just simple integers, representing `OFFSET ?` and `LIMIT ?` attributes.
+
+Combines the arguments that they form a query, which is then executed using Database::query.
+
+### Select, update, delete
+An alias of Operation.
+
+### Insert
+- Arguments: `$table, $values`
+- Returns nothing
+
+Gets the columns from `Database::columns`, and executes an insert query using Database::query.
+
 ## Example usage:
 ```php
 $db = new SQLiteDB("INDEX.db"); 
